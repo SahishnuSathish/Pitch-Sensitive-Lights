@@ -1,0 +1,2 @@
+source C:/esp/mic/build/bootloader/gdbinit/symbols
+source C:/esp/mic/build/bootloader/gdbinit/connect
