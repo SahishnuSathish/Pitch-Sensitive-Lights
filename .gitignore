@@ -1,0 +1,24 @@
+# Build output: recreated by "idf.py build". Also holds logs and local paths
+build/
+
+# Downloaded libraries: fetched again using dependencies.lock
+managed_components/
+
+# Generated settings. ESP-IDF stores Wi-Fi/MQTT credentials here
+sdkconfig
+sdkconfig.old
+
+# Local secrets and keys
+.env
+.env.*
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
