@@ -15,8 +15,9 @@
 #define STRIP_PIN 13
 #define LED_COUNT 60
 #define N 2048
+#define BRIGHTNESS 20
 
-#define FLOOR 6 * 10 * 1000
+#define FLOOR 100 * 1000
 #define CEIL 6 * 100 * 1000
     
 void app_main(void)
@@ -92,10 +93,53 @@ void app_main(void)
         //printf("%.1f Hz\n", best_freq);
 
         //how many octaves above C (hue method)
-        float octaves = log2f(best_freq / 261.63f);
-        float octave_position = octaves - floorf(octaves);
+        // float octaves = log2f(best_freq / 261.63f);
+        // float octave_position = octaves - floorf(octaves);
 
-        int hue = octave_position * (360); //color wheel
+        // int hue = octave_position * (360); //color wheel
+
+        //convert to light wavelength
+        float light = best_freq;
+        while (light < 400e12f) { //visible light frequency
+            light *= 2;
+        }
+
+        float nm = 299792458.0f / light * 1e9f;   // speed of light / frequency -> wavelength in nanometers
+
+        //if else block for RGB conversion with Dan Bruton approx
+        float r = 0;
+        float g = 0;
+        float b = 0;
+        if (nm < 440) {
+            r = (440-nm) / 60;
+            b = 1;
+        }
+        else if (nm >= 440 && nm < 490) {
+            g = (nm-440)/50;
+            b = 1;
+        }
+        else if (nm >= 490 && nm < 510) {
+            g = 1;
+            b = (510-nm) / 20;
+        }
+        else if (nm >= 510 && nm < 580) {
+            r = (nm-510) / 70;
+            g = 1;
+        }
+        else if (nm >= 580 && nm < 645) {
+            r = 1;
+            g = (645-nm) / 65;
+        }
+        else {
+            r = 1;
+        }
+
+        if (r > 1) r = 1; //r can go over 1 below 380nm according to approx?
+
+        r *= BRIGHTNESS;
+        g *= BRIGHTNESS;
+        b *= BRIGHTNESS;
+        
 
         //FORMER PEAK -> LIGHTS CLAP TEST CODE (now used for light amount)
         int32_t peak = 0;
@@ -111,10 +155,12 @@ void app_main(void)
         if (lit > LED_COUNT) lit = LED_COUNT;
         //vTaskDelay(pdMS_TO_TICKS(10)); //no  longer needed after switching to 2048-sample blocks instead of 256
 
+        
+
         //turn that many blue, turn the rest off
         for (int i = 0; i < LED_COUNT; i++) {
             if (i < lit) {
-                led_strip_set_pixel(strip, i, 255, hue, 20);
+                led_strip_set_pixel(strip, i, r, g, b);
             }
             else {
                 led_strip_set_pixel(strip, i, 0, 0, 0);
