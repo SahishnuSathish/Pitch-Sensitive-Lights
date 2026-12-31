@@ -1167,6 +1167,13 @@ C:/esp/mic/build/esp-idf/ulp/CMakeFiles/list_install_components.dir
 C:/esp/mic/build/esp-idf/ulp/CMakeFiles/install.dir
 C:/esp/mic/build/esp-idf/ulp/CMakeFiles/install/local.dir
 C:/esp/mic/build/esp-idf/ulp/CMakeFiles/install/strip.dir
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/CMakeFiles/__idf_espressif__esp-dsp.dir
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/CMakeFiles/edit_cache.dir
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/CMakeFiles/rebuild_cache.dir
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/CMakeFiles/list_install_components.dir
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/CMakeFiles/install.dir
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/CMakeFiles/install/local.dir
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/CMakeFiles/install/strip.dir
 C:/esp/mic/build/esp-idf/espressif__led_strip/CMakeFiles/__idf_espressif__led_strip.dir
 C:/esp/mic/build/esp-idf/espressif__led_strip/CMakeFiles/edit_cache.dir
 C:/esp/mic/build/esp-idf/espressif__led_strip/CMakeFiles/rebuild_cache.dir

@@ -5,16 +5,20 @@
 
 #include "led_strip.h"
 #include <stdbool.h>
+#include <math.h>
+
+#include "esp_dsp.h" //math library
 
 #define MIC_SCK 14
 #define MIC_WS 15
 #define MIC_SD 32
 #define STRIP_PIN 13
 #define LED_COUNT 60
+#define N 2048
 
-#define FLOOR 5 * 100 * 1000
-#define CEIL 5 * 1000 * 1000
-
+#define FLOOR 6 * 10 * 1000
+#define CEIL 6 * 100 * 1000
+    
 void app_main(void)
 {
     //LED STRIP CONFIG
@@ -54,29 +58,63 @@ void app_main(void)
     ESP_ERROR_CHECK(i2s_channel_init_std_mode(rx, &std_cfg));
     ESP_ERROR_CHECK(i2s_channel_enable(rx));
 
-    static int32_t samples[256];
+    static int32_t samples[N];
+    static float window[N]; //volume multiplier
+    static float fft_data[N*2];
+
+    ESP_ERROR_CHECK(dsps_fft2r_init_fc32(NULL, CONFIG_DSP_MAX_FFT_SIZE)); //fft lookup table
+    dsps_wind_hann_f32(window, N); //curve for fading out edges and sampling middle of wave
 
     while (true) {
         size_t bytes_read = 0;
         ESP_ERROR_CHECK(i2s_channel_read(rx, samples, sizeof(samples), &bytes_read, 1000));
         
+        for (int i = 0; i < N; i++) {
+            fft_data[2*i] = (samples[i] >> 8) * window[i];
+            fft_data[(2*i) + 1] = 0;
+        }
+        dsps_fft2r_fc32(fft_data, N); //run FFT
+        dsps_bit_rev_fc32(fft_data, N); //put bins back at right indexes (bits are swapped for each position's bin after FFT even/odd splits)
+
+        float best = 0;
+        float best_k = 0;
+
+        for (int k = 1; k < (N/2); k++) {
+            float power = (fft_data[2*k] * fft_data[2*k]) + (fft_data[2 * k + 1] * fft_data[2 * k + 1]);
+            if (power > best) {
+                best = power;
+                best_k = k;
+            }
+
+        }
+
+        float best_freq = best_k * 16000 / N;
+        //printf("%.1f Hz\n", best_freq);
+
+        //how many octaves above C (hue method)
+        float octaves = log2f(best_freq / 261.63f);
+        float octave_position = octaves - floorf(octaves);
+
+        int hue = octave_position * (360); //color wheel
+
+        //FORMER PEAK -> LIGHTS CLAP TEST CODE (now used for light amount)
         int32_t peak = 0;
-        for (int i = 0; i < 256; i++) {
+        for (int i = 0; i < N; i++) {
             int32_t v = samples[i] >> 8; //get top 24 bits
             if (v < 0) v = -1 * v;
             if (v > peak) peak = v; 
         }
-        //printf("%ld\n", (long)peak);
+        printf("%ld\n", (long)peak);
 
         int lit = (peak-FLOOR) * LED_COUNT / (CEIL - FLOOR); //portion of range * led count converted to integer
         if (lit < 0) lit = 0;
         if (lit > LED_COUNT) lit = LED_COUNT;
-        vTaskDelay(pdMS_TO_TICKS(10));
+        //vTaskDelay(pdMS_TO_TICKS(10)); //no  longer needed after switching to 2048-sample blocks instead of 256
 
         //turn that many blue, turn the rest off
         for (int i = 0; i < LED_COUNT; i++) {
             if (i < lit) {
-                led_strip_set_pixel(strip, i, 0, 0, 20);
+                led_strip_set_pixel(strip, i, 255, hue, 20);
             }
             else {
                 led_strip_set_pixel(strip, i, 0, 0, 0);

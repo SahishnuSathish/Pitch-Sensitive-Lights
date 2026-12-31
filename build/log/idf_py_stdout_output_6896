@@ -1,0 +1,342 @@
+Command: C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:\esp\v6.1.1\esp-idf\tools/idf_monitor.py -p COM7 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\esp\mic\build\mic.elf C:\esp\mic\build\bootloader\bootloader.elf -m 'C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe' 'C:\esp\v6.1.1\esp-idf\tools\idf.py' '-p' 'COM7' --force-color
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6100
+load:0x40078000,len:15776
+ho 0 tail 12 room 4
+load:0x40080400,len:3944
+entry 0x4008063c
+[0;32mI (29) boot: ESP-IDF v6.1.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 30 2026 11:48:33[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (30) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (34) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (38) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (41) boot: Partition Table:[0m
+[0;32mI (44) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (50) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (57) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (63) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (70) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0f778h ( 63352) map[0m
+[0;32mI (100) esp_image: segment 1: paddr=0001f7a0 vaddr=3ffb0000 size=00878h (  2168) load[0m
+[0;32mI (101) esp_image: segment 2: paddr=00020020 vaddr=400d0020 size=14328h ( 82728) map[0m
+[0;32mI (133) esp_image: segment 3: paddr=00034350 vaddr=3ffb0878 size=02420h (  9248) load[0m
+[0;32mI (137) esp_image: segment 4: paddr=00036778 vaddr=40080000 size=0bde8h ( 48616) load[0m
+[0;32mI (157) esp_image: segment 5: paddr=00042568 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (164) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (171) cpu_start: Multicore app[0m
+[0;32mI (179) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (180) cpu_start: Pro cpu start user code[0m
+[0;32mI (180) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (181) app_init: Application information:[0m
+[0;32mI (185) app_init: Project name:     mic[0m
+[0;32mI (189) app_init: App version:      bc8f17f-dirty[0m
+[0;32mI (193) app_init: Compile time:     Dec 30 2026 17:10:58[0m
+[0;32mI (198) app_init: ELF file SHA256:  9114b3375...[0m
+[0;32mI (203) app_init: ESP-IDF:          v6.1.1[0m
+[0;32mI (206) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (210) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (214) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (218) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (224) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (229) heap_init: At 3FFBB730 len 000248D0 (146 KiB): DRAM[0m
+[0;32mI (235) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (240) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (246) heap_init: At 4008BDE8 len 00014218 (80 KiB): IRAM[0m
+[0;32mI (252) spi_flash: detected chip: generic[0m
+[0;32mI (255) spi_flash: flash io: dio[0m
+[0;33mW (257) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (271) main_task: Started on CPU0[0m
+[0;32mI (271) main_task: Calling app_main()[0m
+8385716
+3173312
+3608708
+3519676
+2431758
+1248504
+759840
+1207076
+1354038
+1381400
+1307442
+1231838
+1075518
+994472
+880766
+699142
+504762
+414436
+320522
+228058
+156818
+180932
+133662
+87310
+98674
+167360
+166966
+121832
+131236
+178066
+137680
+151264
+126112
+145324
+185806
+188770
+135472
+119478
+126472
+108354
+115116
+113728
+90058
+116774
+107656
+103566
+101706
+97774
+79712
+67924
+53072
+51998
+48356
+128348
+284390
+263936
+124700
+68186
+109668
+92610
+50626
+68538
+50240
+127860
+179296
+159110
+136190
+171406
+183096
+249946
+207900
+142346
+149412
+83860
+103674
+117616
+112484
+114278
+95168
+103580
+214356
+300930
+320412
+281348
+262642
+332066
+332780
+343328
+255692
+241244
+237288
+310234
+299818
+371790
+379648
+408974
+414014
+408370
+438076
+456882
+447818
+476744
+451088
+471772
+513694
+495314
+455406
+444522
+453474
+457538
+444786
+453492
+460888
+459104
+452170
+567504
+504866
+611966
+782030
+915532
+1022336
+1139364
+1172138
+1244486
+1223648
+1202352
+1201582
+1119826
+1120968
+1107402
+1147926
+1309510
+1289818
+1406692
+1415052
+1520938
+1654902
+1872526
+1990700
+1907802
+1708364
+1621972
+1608454
+1682428
+1665318
+1602192
+1529830
+1260404
+1107492
+930474
+795240
+587124
+440876
+346442
+211120
+100342
+131370
+176414
+141208
+178666
+150540
+169456
+162600
+146548
+95922
+104404
+128344
+106734
+118842
+121604
+119324
+96250
+105470
+80178
+252962
+233818
+218258
+253812
+329720
+316360
+285360
+270694
+260164
+246552
+78946
+72926
+49912
+63532
+44426
+74036
+76346
+100748
+45270
+94818
+117718
+108898
+78526
+69424
+63108
+43048
+48902
+30112
+51814
+55000
+64022
+52902
+74384
+116408
+101394
+76642
+78046
+74040
+68098
+59674
+84978
+61550
+38258
+46706
+53998
+57602
+79006
+60638
+45866
+38494
+38684
+38488
+70830
+61356
+41014
+78968
+58728
+77138
+161782
+141728
+84818
+92358
+93188
+69012
+54654
+79096
+114064
+74492
+44532
+57524
+67074
+56236
+38782
+96332
+271098
+324718
+279192
+510272
+434846
+328278
+355148
+428472
+411506
+392256
+403126
+391278
+527024
+464970
+421806
+472826
+453482
+418764
+428116
+387836
+332668
+259864
+185052
+156946
+198510
+141024
+67338
+106922
+125946
+198430
+152790
+143568
+201656
+285126
+232840
+142894
+199094
+172712
+148248
+177294

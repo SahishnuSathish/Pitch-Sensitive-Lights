@@ -199,7 +199,9 @@ C:/esp/mic/build/esp-idf/esp_driver_sdspi/libesp_driver_sdspi.a
 C:/esp/mic/build/esp-idf/perfmon/libperfmon.a
 C:/esp/mic/build/esp-idf/rt/librt.a
 C:/esp/mic/build/esp-idf/spiffs/libspiffs.a
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/libespressif__esp-dsp.a
 C:/esp/mic/build/esp-idf/espressif__led_strip/libespressif__led_strip.a
 C:/esp/mic/build/esp-idf/esp_driver_rmt/libesp_driver_rmt.a
 C:/esp/mic/build/esp-idf/main/libmain.a
+C:/esp/mic/build/esp-idf/espressif__esp-dsp/libespressif__esp-dsp.a
 C:/esp/mic/build/esp-idf/espressif__led_strip/libespressif__led_strip.a

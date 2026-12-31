@@ -1,4 +1,14 @@
 dependencies:
+  espressif/esp-dsp:
+    component_hash: ed9ac175b14e0414399a2b33c525579414b5bad19a2a67b12ea212def96f9a98
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=4.2'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.8.2
   espressif/led_strip:
     component_hash: 027f68f2b57b0dca1d68dff6cc1139d9093825aa808c2bc3ca42bb2ce530fce9
     dependencies:
@@ -14,8 +24,9 @@ dependencies:
       type: idf
     version: 6.1.1
 direct_dependencies:
+- espressif/esp-dsp
 - espressif/led_strip
 - idf
-manifest_hash: 92b7e0243cdd2449d701f4ed79665e36ee99bc6ea8fcc85f62492b78240ad253
+manifest_hash: 18d380fa6910c79848f37ea3195ffa3745541c344ba806e562c8e3fcf954c36e
 target: esp32
 version: 3.0.0
