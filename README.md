@@ -6,7 +6,7 @@ An ESP32 listens through a digital microphone and lights a WS2812B strip in resp
 - [x] Loudness-reactive lights
 - [x] Pitch detection with an FFT
 - [x] Color by pitch (pitch to light wavelength to RGB)
-- [ ] MQTT and Home Assistant control over Tailscale
+- [x] MQTT and Home Assistant control over Tailscale
 
 ## Hardware
 - ESP32 dev board (30-pin, USB-C, CP2102)
