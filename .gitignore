@@ -13,6 +13,7 @@ sdkconfig.old
 .env.*
 *.pem
 *.key
+main/secrets.h
 
 # Logs
 *.log

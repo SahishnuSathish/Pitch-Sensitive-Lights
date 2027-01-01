@@ -6,8 +6,18 @@
 #include "led_strip.h"
 #include <stdbool.h>
 #include <math.h>
+#include <string.h>
 
 #include "esp_dsp.h" //math library
+
+//wifi libraries
+#include "nvs_flash.h"
+#include "esp_wifi.h"
+#include "esp_event.h"
+#include "esp_netif.h"
+#include "secrets.h"
+
+#include "mqtt_client.h"
 
 #define MIC_SCK 14
 #define MIC_WS 15
@@ -17,11 +27,83 @@
 #define N 2048
 #define BRIGHTNESS 20
 
-#define FLOOR 100 * 1000
+#define FLOOR 50 * 1000
 #define CEIL 6 * 100 * 1000
+
+//switching between pitch lights and home lights
+
+typedef enum {MODE_PITCH, MODE_SOLID, MODE_OFF} light_mode_t;
+static volatile light_mode_t mode = MODE_PITCH; //starting mode as pitch lights
+
+//wifi handler
+static void wifi_event(void *arg, esp_event_base_t base, int32_t id, void *data) {
+    if (base == WIFI_EVENT) {
+        if (id == WIFI_EVENT_STA_START) {
+            ESP_ERROR_CHECK(esp_wifi_connect());
+        }
+        else if (id == WIFI_EVENT_STA_DISCONNECTED) {
+            esp_wifi_connect();
+        }
+    }
+    else if (base == IP_EVENT) {
+        printf("Wifi is Connected");
+    }
+}
+
+static void mqtt_event(void *arg, esp_event_base_t base, int32_t id, void *data) {
+    esp_mqtt_event_handle_t event = data;
+    if (id == MQTT_EVENT_CONNECTED) {
+        esp_mqtt_client_subscribe(event->client, "lights/mode", 0);
+        printf("MQTT connected\n");
+    }
+    else if (id == MQTT_EVENT_DATA) {
+        printf("got %.*s\n", event -> data_len, event -> data); //prints the data published to shared topic
+        if (event->data_len == 5 && strncmp(event->data, "solid", 5) == 0) mode = MODE_SOLID; //if mode posted is "solid", change mode
+        else if (event->data_len == 5 && strncmp(event->data, "pitch", 5) == 0) mode = MODE_PITCH;
+        else if (event->data_len == 3 && strncmp(event->data, "off", 3) == 0) mode = MODE_OFF;
+    }
+
+}
+
+static void wifi_start(void) {
+    ESP_ERROR_CHECK(nvs_flash_init()); //flash storage
+    ESP_ERROR_CHECK(esp_netif_init()); //network stack?
+
+    ESP_ERROR_CHECK(esp_event_loop_create_default()); //event deliverer
+    esp_netif_create_default_wifi_sta(); //station
+
+    wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(esp_wifi_init(&init)); //write to init config
+
+    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, wifi_event, NULL));
+    ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, wifi_event, NULL)); //handlers for wifi and ip events
+
+    wifi_config_t cfg = {
+        .sta = {
+            .ssid = WIFI_SSID,
+            .password = WIFI_PASS
+        }
+    };
+
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA)); //SET WIFI MODE to that station
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg)); //use config with network name and password from secrets
+    ESP_ERROR_CHECK(esp_wifi_start());
+}
     
 void app_main(void)
 {
+    wifi_start();
+    //Moquitto config for broker connection (think middleman between homeassistant and esp32, wifi is bridge)
+    esp_mqtt_client_config_t mqtt_cfg = {
+        .broker.address.uri = MQTT_URI,
+        .credentials.username = MQTT_USER,
+        .credentials.authentication.password = MQTT_PASS,
+    };
+
+    esp_mqtt_client_handle_t client = esp_mqtt_client_init(&mqtt_cfg);
+    esp_mqtt_client_register_event(client, ESP_EVENT_ANY_ID, mqtt_event, NULL);
+    esp_mqtt_client_start(client);
+
     //LED STRIP CONFIG
     led_strip_config_t strip_config = {
         .strip_gpio_num = STRIP_PIN,
@@ -70,6 +152,21 @@ void app_main(void)
         size_t bytes_read = 0;
         ESP_ERROR_CHECK(i2s_channel_read(rx, samples, sizeof(samples), &bytes_read, 1000));
         
+        if (mode == MODE_OFF) {
+            led_strip_clear(strip);
+            led_strip_refresh(strip);
+            continue;
+        }
+
+        if (mode == MODE_SOLID) {
+            for (int i = 0; i < LED_COUNT; i++) {
+                led_strip_set_pixel(strip, i, 30, 0, 0);
+                led_strip_refresh(strip);
+            }
+            continue;
+        }
+
+        //if not solid or off continue iwth pitch code
         for (int i = 0; i < N; i++) {
             fft_data[2*i] = (samples[i] >> 8) * window[i];
             fft_data[(2*i) + 1] = 0;
@@ -148,7 +245,7 @@ void app_main(void)
             if (v < 0) v = -1 * v;
             if (v > peak) peak = v; 
         }
-        printf("%ld\n", (long)peak);
+        //printf("%ld\n", (long)peak);
 
         int lit = (peak-FLOOR) * LED_COUNT / (CEIL - FLOOR); //portion of range * led count converted to integer
         if (lit < 0) lit = 0;
@@ -170,8 +267,5 @@ void app_main(void)
         led_strip_refresh(strip);
         
     }
-
-        
-    
 
 }
